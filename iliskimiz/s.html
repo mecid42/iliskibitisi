@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veda Mektubum</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #e63946;
+            --secondary-color: #f1faee;
+            --dark-color: #1d3557;
+            --light-color: #f8f9fa;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--light-color);
+            color: #333;
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header-image {
+            width: 100%;
+            height: 70vh;
+            object-fit: cover;
+            margin-bottom: 40px;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .story-section {
+            background-color: white;
+            padding: 40px;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4em;
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5em;
+            color: var(--dark-color);
+            margin: 40px 0 20px;
+        }
+        
+        .main-text {
+            font-size: 1.1em;
+            line-height: 2;
+            margin-bottom: 30px;
+        }
+        
+        .album {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 40px 0;
+        }
+        
+        .album img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        
+        .album img:hover {
+            transform: scale(1.05);
+        }
+        
+        .pain-section {
+            background-color: #fff5f5;
+            padding: 40px;
+            border-radius: 20px;
+            margin: 40px 0;
+            border-left: 5px solid var(--primary-color);
+        }
+        
+        .goodbye-section {
+            text-align: center;
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--dark-color), #3a506b);
+            color: white;
+            border-radius: 20px;
+            margin-top: 60px;
+        }
+        
+        .goodbye-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+        
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2em;
+            margin-top: 40px;
+        }
+        
+        /* Modal for image zoom */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+        }
+        
+        .modal-content {
+            display: block;
+            margin: auto;
+            max-width: 90%;
+            max-height: 90%;
+            margin-top: 5%;
+        }
+        
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+        }
+        
+        @media (max-width: 768px) {
+            .album {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2.5em;
+            }
+            
+            .header-image {
+                height: 50vh;
+            }
+           .scroll-heart-container {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 999;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+}
+
+.svg-heart {
+    width: 80px;
+    height: 80px;
+    animation: heartbeat 1s infinite;
+    transform-origin: center;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.3);
+    }
+}
+
+
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Ana Fotoğraf -->
+        <img src="img/1.jpg" alt="Biz" class="header-image">
+        
+        <!-- Başlık -->
+        <h1>En güzellerin ilişikisin</h1>
+        
+        <!-- Hikaye Bölümü -->
+        <div class="story-section">
+            <h2>Başlangıç</h2>
+            <p class="main-text">
+                Şu fotoğrafta gördüğün iki insan, bir zamanlar birbirini çok seven iki candı. 
+                Belkide çok hatalar oldu belki çok bağrdık kızdık küfür ettik hakaret ettik ama biz toksit değildik
+                O gülüşlerimiz gerçekti, o sarılışlarımızda samimiyet vardı. 
+                Mutlu anlarımız, güzel hatıralarımız oldu. Ama bazen sevgi yetmiyor...
+            </p>
+        </div>
+        
+        <!-- Albüm Bölümü -->
+        <div class="story-section">
+            <h2>Hatıralar Albümü</h2>
+            <p>Birlikte yaşadığımız en güzel anlardan bazıları...</p>
+            
+            <div class="album" id="memory-album">
+                <!-- Albüm resimleri JavaScript ile eklenecek -->
+            </div>
+        </div>
+        
+        <!-- Acı Bölümü -->
+        <div class="pain-section">
+            <h2>Anlatamadıklarım</h2>
+            <p class="main-text">
+              Belki beni tam anlayamadın. Belki sadece kendi duygularına odaklandın.
+Çok dinlemeye çalıştım, hissetmeye çalıştım... Ama uzun zamandır beni gerçekten dinlemedin.
+Ne hissettiğimi, neyden kırıldığımı sormadın.
+Bu bir suçlama değil. Senin kafandaki gibi bir hesaplaşma da değil.
+Ama gerçekten son 3 aydır hislerimi duymadın.
+
+Her tartışmada kendini haklı çıkarmaya çalıştın, ben hep bir adım geri attım.
+Ve sonunda anladım ki, sadece sevmek yetmiyor.
+Bazen iki taraf da aynı şekilde hissetmiyor.
+Bazen de bitmesi gerekiyor...
+            </p>
+            <p>
+               
+            Barışmak için ısrar ettim, çabaladım.
+Ama her seferinde kırıldım.
+Söylediklerinin beni nasıl etkilediğini belki fark etmedin,
+ya da düşünmedin nasıl geleceğini bana duygusal olarak.
+Ama olsun…
+İyi ki dinlemişim seni,
+iyi ki de ısrarla geldim — kovmana rağmen.
+
+Barışmak istemem bir zayıflık değildi.
+Sensiz yapamamak da değildi.
+Ben gerçekten huzur istedim.
+ben en büyük ve en ağır hatalarında senin yanına durdum destekledim bunları hepsini unutarak evlilik teklif ettim yüzük ne kadar küçük görsen bu benim hayatımda en büyük ve en değerli şeydi iyikide teklif etmişim .
+
+
+Ama artık yoruldum.
+Hep ikinci planda hissettim kendimi.
+Son zamanlarda kendini kontrol edemedin.
+Bana karşı her şeyi söyledin.
+Her yerden kırmaya çalıştın beni.
+Aynı gün içinde değişmemi bekledin.
+Sadece benim değişmemi istedin.
+Sırf geri geldim diye üstünlük kurdun.
+Ve sevgimi, duygumu görmezden geldin.
+
+Bu bir suçlama değil.
+Yaşadıklarımızı belki sen farklı gördün,
+belki şimdi anlarsın neden vazgeçtiğimi.
+
+Bu yazdıklarımda haklı çıkmaya çalışmıyorum.
+Manipüle etmiyorum.
+Sadece anlatamadıklarımı yazıyorum.
+Çünkü karşı taraf hep haklı çıkmak için yazdığımı düşündü.
+toksit olsaydım biz bu kadar gülmezdik bu kadar güzel mektupların gelmezdi.
+Bu kez öyle değil.
+            </p>
+        </div>
+        
+        <!-- Veda Bölümü -->
+        <div class="goodbye-section">
+            <div class="goodbye-text">Hoşçakal...</div>
+            <p>Dört yıllık yolculuğumuzun sonuna geldik.</p>
+            <p>Belki hatalar yaptık, belki doğrular Ama iyiki çıkmışız...</p>
+            <p>benden nefret etme ne zaman istersen sürekli seni dinlerim başın sıkışırsa bile abin,yakın arkdaşın,gizli dostun , istedin sayı ve gel sürekli dinlerim rahat ol bundan sonra hayatımda yapacaklarım seni kışıkrtma için değil rahat ol hayatında .</p>
+           <p>yanlış anlamam yada bu ilişki geri bağlıyacan düşüncesine girmem </p>
+            <p>Bu sayfa, birlikte yaşadığımız güzel anıların bir hatırası olarak kalsın.
+            </p>
+            <div class="signature">çok seven</div>
+        </div>
+    </div>
+    
+    <!-- Resim Büyütme Modalı -->
+    <div id="imageModal" class="modal">
+        <span class="close">&times;</span>
+        <img class="modal-content" id="zoomedImage">
+    </div>
+    <div class="scroll-heart-container" id="scrollHeart">
+    <svg viewBox="0 0 512 512" class="svg-heart" xmlns="http://www.w3.org/2000/svg">
+        <path d="M471.7 73.2c-54.5-46.4-136-38.6-186.4 13.5L256 116.6l-29.3-29.9c-50.4-52.1-131.9-59.9-186.4-13.5C-15.3 128.4-10.6 230.8 43 284.5l193 198.4c12 12.3 31.5 12.3 43.5 0l193-198.4c53.6-53.7 58.3-156.1-1.8-211.3z" fill="#e63946"/>
+    </svg>
+</div>
+
+
+    <!-- JavaScript -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            // Albüm resimlerini yükle
+            const memories = [
+                { img: 'img/2.jpg', caption: '' },
+                { img: 'img/6.jpg', caption: '' },
+                { img: 'img/13.jpg', caption: '' },
+                { img: 'img/5.jpg', caption: '' },
+                { img: 'img/3.jpeg', caption: '' },
+                { img: 'img/7.jpg', caption: '' },
+                { img: 'img/8.jpg', caption: '' },
+                { img: 'img/9.jpg', caption: '' },
+                { img: 'img/10.jpg', caption: '' },
+                { img: 'img/11.jpg', caption: '' },
+                { img: 'img/12.jpg', caption: '' },
+                { img: 'img/14.jpg', caption: '' },
+                  { img: 'img/15.jpg', caption: '' },
+                { img: 'img/16.jpg', caption: '' },
+              
+                
+            ];
+            
+            const album = $('#memory-album');
+            memories.forEach(memory => {
+                album.append(`
+                    <div class="album-item">
+                        <img src="${memory.img}" alt="${memory.caption}" title="${memory.caption}">
+                    </div>
+                `);
+            });
+            
+            // Modal işlevselliği
+            const modal = $('#imageModal');
+            const modalImg = $('#zoomedImage');
+            const closeBtn = $('.close');
+            
+            $('.album img').click(function() {
+                modal.show();
+                modalImg.attr('src', this.src);
+            });
+            
+            closeBtn.click(function() {
+                modal.hide();
+            });
+            
+            $(window).click(function(event) {
+                if (event.target == modal[0]) {
+                    modal.hide();
+                }
+            });
+            
+            // Sayfa yüklendiğinde yavaşça görünür yap
+            $('body').hide().fadeIn(1000);
+        });
+$(window).on("scroll", function() {
+    const heart = $("#scrollHeart");
+    if ($(this).scrollTop() > 400) {
+        heart.css("opacity", 1);
+    } else {
+        heart.css("opacity", 0);
+    }
+});
+
+    </script>
+</body>
+</html>
